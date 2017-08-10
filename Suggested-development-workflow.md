@@ -1,5 +1,5 @@
 ## 1. Fork your own copy of [amdovx-modules](http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules) to your account
-Your own repository will now be available at `http://github.com/USER/amdovx-modules` where `USER` is your GitHub username.
+Public can now access your repository from `http://github.com/USER/amdovx-modules` where `USER` is your GitHub username.
 
 See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more details.
 

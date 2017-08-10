@@ -1,4 +1,6 @@
 ## 1. Fork your own copy of [amdovx-modules](http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules) to your account
+Your own repository will now be available at `http://github.com/USER/amdovx-modules` where `USER` is your GitHub username.
+
 See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more details.
 
 ## 2. Setup your development environment
@@ -11,7 +13,7 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 ### 2.2 Setup local copy of your personal repository
 
     % cd ~/work
-    % git clone --recursive -b develop https://github.com/USER/amdovx-modules
+    % git clone --recursive -b develop http://github.com/USER/amdovx-modules
     % cd amdovx-modules
     % git remote add GPUOpen http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules
     % git fetch --all

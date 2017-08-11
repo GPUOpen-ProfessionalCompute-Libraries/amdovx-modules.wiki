@@ -27,10 +27,10 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % cd ~/work
     % mkdir build
     % cd build
-    % cmake ../amdovx-modules
+    % cmake -DCMAKE_BUILD_TYPE=Release ../amdovx-modules
     % make
     % ls -l bin
-    ... you should all binaries in the ~/work/build/bin folder ...
+    ... all the binaries will be in ~/work/build/bin folder ...
 
 ## 3. Start the development work
 

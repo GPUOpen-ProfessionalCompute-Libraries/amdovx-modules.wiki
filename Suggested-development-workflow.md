@@ -46,17 +46,26 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % git push
     % git checkout -b your-name-initials/new-branch-name
 
-Here is an example of new branch name: _rg/stitching-examples_
+Pick a meaningful name for the new branch, for example, _rg/stitching-examples_
 
 ### 3.2 Make source code changes, build, and unit test
 
     % cd ~/work/amdovx-modules
     % ... edit source files ...
+
+Make sure that amdovx-core dependency is the latest and correct. If you need a particular special branch of amdovx-core for your development, make sure to checkout the corresponding amdovx-core branch.
+
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % git pull
+
+Now, just build and unit test
+
     % cd ~/work/build
     % make
     % ... unit test using binaries in ~/work/build/bin folder ...
 
 ### 3.3 Review your source code changes before commit
+Make sure that you didn't accidentally commit changes to deps/amdovx-core.
 
     % cd ~/work/amdovx-modules
     % git status

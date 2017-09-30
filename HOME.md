@@ -1,4 +1,4 @@
-Welcome to the amdovx-modules wiki!
+See **[development workflow](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/wiki/Suggested-development-workflow)** page for developer instructions.
 
 ***
 
@@ -8,5 +8,3 @@ Here are some useful tutorial documents:
 
 
 ***
-
-Refer to [suggested development workflow](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/wiki/Suggested-development-workflow) if would like to contribute to this project.

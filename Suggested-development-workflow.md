@@ -13,12 +13,13 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 ### 2.2 Setup local copy of your personal repository
 
     % cd ~/work
-    % git clone --recursive -b develop http://github.com/USER/amdovx-modules
+    % git clone --recursive http://github.com/USER/amdovx-modules
     % cd amdovx-modules
-    % git remote add GPUOpen http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules
+    % git remote add amd http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules
     % git fetch --all
-    % git checkout -b develop-GPUOpen --track GPUOpen/develop
+    % git checkout -b develop --track amd/develop
     % git pull
+    % cd deps/amdovx-modules
     % git checkout develop
     % git pull
 
@@ -38,12 +39,8 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 
     % cd ~/work/amdovx-modules
     % git fetch --all
-    % git checkout develop-GPUOpen
-    % git pull
     % git checkout develop
     % git pull
-    % git merge develop-GPUOpen
-    % git push
     % git checkout -b your-name-initials/new-branch-name
 
 Pick a meaningful name for the new branch, for example, _rg/stitching-examples_

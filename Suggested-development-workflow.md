@@ -19,7 +19,7 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % git fetch --all
     % git checkout -b develop --track amd/develop
     % git pull
-    % cd deps/amdovx-modules
+    % cd deps/amdovx-core
     % git checkout develop
     % git pull
 
@@ -41,6 +41,10 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % git fetch --all
     % git checkout develop
     % git pull
+    % cd deps/amdovx-core
+    % git checkout develop
+    % git pull
+    % cd ../..
     % git checkout -b your-name-initials/new-branch-name
 
 Pick a meaningful name for the new branch, for example, _rg/stitching-examples_

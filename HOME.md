@@ -9,7 +9,7 @@ Here are some useful tutorial documents:
 
 ***
 
-## Getting Started with Neural Networks Inference Sample Application with ROCm
+## Getting Started with Neural Networks Inference Sample Application
 
 ### Setup and run [annInferenceServer](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/annInferenceServer/README.md)
 1. Recommended server configuration: EPYC(tm) processor with multiple Vega-based GPUs

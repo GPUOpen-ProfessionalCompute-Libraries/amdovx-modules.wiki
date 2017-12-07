@@ -9,7 +9,7 @@ Here are some useful tutorial documents:
 
 ***
 
-## Getting Started with Neural Networks Inference Sample Application
+## Getting Started with Neural Network Inference Sample
 
 ### Setup and run [annInferenceServer](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/annInferenceServer/README.md)
 1. Recommended server configuration: EPYC(tm) processor with multiple Vega-based GPUs
@@ -26,9 +26,37 @@ Here are some useful tutorial documents:
 3. Run `annInferenceApp`
    * Connect to the server (use port 28282)
    * Upload CAFFE model (such as ResNet-50 for ImageNet)
-     * Select `.prototxt`, `.caffemodel`, input dimensions, and other optional parameters
+     * Select *.prototxt*, *.caffemodel*, input dimensions, and other optional parameters
      * Click `Upload & Compile`
    * Run Inference
      * Select synset txt file with one name of each output label per line
      * Select input image folder (such as ImageNet validation data)
      * Click `Run`
+
+## Neural Network Inference Workflow for CAFFE users
+
+First you need to build a C++ library from your pre-trained CAFFE model.
+1. Use [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) to generate the C++ code
+````
+        % inference_generator weights.prototxt <batchSize> <inputChannels> <inputHeight> <inputWidth>
+        % inference_generator deploy.prototxt <batchSize> <inputChannels> <inputHeight> <inputWidth>
+        (this will create annmodule.h, annmodule.cpp, annunit.cpp, CMakeLists.txt, weights(folder), bias(folder))
+````
+2. Use cmake to build the C++ source code (above) to produce *libannmodule.so* (library) and *annunit* (test program). See [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) for further details.
+3. Use the *annunit* test program for sanity tests. This program optionally takes folder containing *weights* and *bias* sub-directories followed by filenames of input tensor data and output tensor data. The tensor data will be raw binary dump of float values.
+````
+        Usage: annunit [<folder-containing-weights-and-bias> [<raw-input-tensor.dat> [<raw-output-tensor.dat>]]]
+
+        Example:
+          % ./annunit . input-f32.dat output-f32.dat
+````
+4. Study the *annunit.cpp* to understand the application integration.
+
+Integrate *annmodule* into you application.
+1. Add *annmodule.h* and *annmodule.cpp* (or *libannmodule.so*) into your project space.
+2. All the dependencies, i.e., `openvx`, `vx_nn`, `MIOpenGEMM`, `MIOpen`, and `OpenCL`, will be available in `/opt/rocm` folder.
+3. Use `annGetTensorDimensions()` in *annmodule.h* to query and check neural network input and output dimensions
+4. Use `annCreateGraph()` to create and initialize neural network -- this function returns an OpenVX graph object that is ready to process (i.e., to run inference)
+5. Just use `vxProcessGraph()` or `vxScheduleGraph()` APIs to the run inference
+
+To deploy your application, you need to package the *weights* and *bias* folders with your application executable. Note that the application need to specify the path of installed folder to `annCreateGraph()` function call.

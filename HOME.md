@@ -14,11 +14,46 @@ Here are some useful tutorial documents:
 ### Setup and run [annInferenceServer](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/annInferenceServer/README.md)
 1. Recommended server configuration: EPYC(tm) processor with multiple Vega-based GPUs
 2. Install Ubuntu 16.04 64-bit
-3. [Install](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#installing-from-amd-rocm-repositories) ROCm from AMD repositories
-4. [amdovx-modules](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules#build-using-cmake-on-linux-ubuntu-1604-64-bit-with-rocm): Checkout, Build, and Install
-5. Add `/opt/rocm/bin` to `PATH` environment variable
-6. Add `/opt/rocm/lib` to `LD_LIBRARY_PATH` environment variable
-7. Run `/opt/rocm/bin/annInferenceServer`
+3. [Install ROCm](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#installing-from-amd-rocm-repositories) from AMD repositories with OpenCL development kit
+4. Install protobuf for [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) -- just checkout https://github.com/google/protobuf and follow the [C++ Installation Instructions](https://github.com/google/protobuf/blob/master/src/README.md)
+5. Checkout, Build, and Install dependent projects
+````
+    % git clone https://github.com/RadeonOpenCompute/rocm-cmake
+    % mkdir -p rocm-cmake/build
+    % cd rocm-cmake/build
+    % cmake -DCMAKE_BUILD_TYPE=Release ..
+    % sudo make install
+    % cd ../..
+
+    % git clone https://github.com/ROCmSoftwarePlatform/MIOpenGEMM
+    % mkdir -p MIOpenGEMM/build
+    % cd MIOpenGEMM/build
+    % cmake -DCMAKE_BUILD_TYPE=Release ..
+    % make -j4
+    % sudo make install
+    % cd ../..
+
+    % git clone https://github.com/ROCmSoftwarePlatform/MIOpen
+    % mkdir -p MIOpen/build
+    % cd MIOpen/build
+    % cmake -DMIOPEN_BACKEND=OpenCL -DCMAKE_BUILD_TYPE=Release ..
+    % make -j4 MIOpenDriver
+    % sudo make install
+    % cd ../..
+````
+6. [amdovx-modules](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules#build-using-cmake-on-linux-ubuntu-1604-64-bit-with-rocm): Checkout, Build, and Install -- optionally you can pick the develop branch using `-b develop` in the `git clone` command-line.
+````
+    % git clone --recursive https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules
+    % mkdir -p amdovx-modules/build
+    % cd amdovx-modules/build
+    % cmake -DCMAKE_BUILD_TYPE=Release ..
+    % make -j4
+    % sudo make install
+    % cd ../..
+````
+7. Add `/opt/rocm/bin` to `PATH` environment variable
+8. Add `/opt/rocm/lib` to `LD_LIBRARY_PATH` environment variable
+9. Run `/opt/rocm/bin/annInferenceServer`
 
 ### Setup and run [annInferenceApp](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/annInferenceApp/README.md)
 1. Use another workstation for `annInferenceApp`

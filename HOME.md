@@ -73,7 +73,7 @@ Here are some useful tutorial documents:
 First you need to build a C++ library from your pre-trained CAFFE model.
 1. Use [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) to generate the C++ code
 ````
-        % inference_generator weights.prototxt <batchSize> <inputChannels> <inputHeight> <inputWidth>
+        % inference_generator weights.caffemodel <batchSize> <inputChannels> <inputHeight> <inputWidth>
         % inference_generator deploy.prototxt <batchSize> <inputChannels> <inputHeight> <inputWidth>
         (this will create annmodule.h, annmodule.cpp, annunit.cpp, CMakeLists.txt, weights(folder), bias(folder))
 ````

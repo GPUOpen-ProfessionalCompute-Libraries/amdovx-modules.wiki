@@ -53,7 +53,8 @@ Here are some useful tutorial documents:
 ````
 7. Add `/opt/rocm/bin` to `PATH` environment variable
 8. Add `/opt/rocm/lib` to `LD_LIBRARY_PATH` environment variable
-9. Run `/opt/rocm/bin/annInferenceServer`
+9. Make sure that OpenCL library is in `LD_LIBRARY_PATH` environment variable (e.g., /opt/rocm/opencl/lib/x86_64)
+10. Run `/opt/rocm/bin/annInferenceServer`
 
 ### Setup and run [annInferenceApp](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/annInferenceApp/README.md)
 1. Use another workstation for `annInferenceApp`
@@ -75,17 +76,17 @@ First you need to build a C++ library from your pre-trained CAFFE model.
 ````
         % inference_generator weights.caffemodel <batchSize> <inputChannels> <inputHeight> <inputWidth>
         % inference_generator deploy.prototxt <batchSize> <inputChannels> <inputHeight> <inputWidth>
-        (this will create annmodule.h, annmodule.cpp, annunit.cpp, CMakeLists.txt, weights(folder), bias(folder))
+        (this will create annmodule.h, annmodule.cpp, anntest.cpp, CMakeLists.txt, weights(folder), bias(folder))
 ````
-2. Use cmake to build the C++ source code (above) to produce *libannmodule.so* (library) and *annunit* (test program). See [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) for further details.
-3. Use the *annunit* test program for sanity tests. This program optionally takes folder containing *weights* and *bias* sub-directories followed by filenames of input tensor data and output tensor data. The tensor data will be raw binary dump of float values.
+2. Use cmake to build the C++ source code (above) to produce *libannmodule.so* (library) and *anntest* (test program). See [inference_generator](https://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules/blob/master/utils/inference_generator/README.md) for further details.
+3. Use the *anntest* test program for sanity tests. This program optionally takes folder containing *weights* and *bias* sub-directories followed by filenames of input tensor data and output tensor data. The tensor data will be raw binary dump of float values.
 ````
-        Usage: annunit [<folder-containing-weights-and-bias> [<raw-input-tensor.dat> [<raw-output-tensor.dat>]]]
+        Usage: anntest [<folder-containing-weights-and-bias> [<raw-input-tensor.dat> [<raw-output-tensor.dat>]]]
 
         Example:
-          % ./annunit . input-f32.dat output-f32.dat
+          % ./anntest . input-f32.dat output-f32.dat
 ````
-4. Study the *annunit.cpp* to understand the application integration.
+4. Study the *anntest.cpp* to understand the application integration.
 
 Integrate *annmodule* into you application.
 1. Add *annmodule.h* and *annmodule.cpp* (or *libannmodule.so*) into your project space.

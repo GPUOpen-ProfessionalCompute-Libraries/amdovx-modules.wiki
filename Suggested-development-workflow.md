@@ -9,19 +9,20 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
  * CMake 2.8 or newer
  * OpenCL SDK
  * OpenCV 3 SDK (optional)
+ * ROCm dependencies: rocm-cmake, MIOpenGEMM, MIOpen (optional)
 
 ### 2.2 Setup local copy of your personal repository
 
     % cd ~/work
     % git clone --recursive http://github.com/USER/amdovx-modules
     % cd amdovx-modules
+    % git branch -m master-personal
     % git remote add amd http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-modules
     % git fetch --all
+    % git checkout -b master --track amd/master
     % git checkout -b develop --track amd/develop
     % git pull
-    % cd deps/amdovx-core
-    % git checkout develop
-    % git pull
+    % git submodule update
 
 ### 2.3 Make sure you can build
 
@@ -38,13 +39,9 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
 ### 3.1 Sync personal repository and create a new branch before making any local changes
 
     % cd ~/work/amdovx-modules
-    % git fetch --all
     % git checkout develop
     % git pull
-    % cd deps/amdovx-core
-    % git checkout develop
-    % git pull
-    % cd ../..
+    % git submodule update
     % git checkout -b your-name-initials/new-branch-name
 
 Pick a meaningful name for the new branch, for example, _rg/stitching-examples_

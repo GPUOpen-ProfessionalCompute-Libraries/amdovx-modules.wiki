@@ -46,6 +46,10 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % ls -l bin
     ... all the binaries will be in ~/work/build/bin folder ...
 
+To make changes to `amdovx-modules` repo, follow instructions in **Section 3**.
+
+To make changes to `amdovx-core` repo, follow instructions in **Section 4**.
+
 ## 3. Start the development work
 
 ### 3.1 Sync personal repository and create a new branch before making any local changes
@@ -97,6 +101,63 @@ Make sure that you didn't accidentally commit changes to deps/amdovx-core.
  * type in the title and comment
  * scroll down and review all code change once more
  * scroll up and click _Create pull request_ button to submit the pull request
+
+See [GitHub help](https://help.github.com/articles/about-pull-requests/) for more details.
+
+## 4. Start the development work in amdovx-core
+
+### 4.1 Sync personal repository and create a new branch before making any local changes
+
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % git checkout develop
+    % git pull
+    % git submodule update --recursive
+    % git checkout -b your-name-initials/new-branch-name
+
+Pick a meaningful name for the new branch, for example, _rg/opencl-interop-extension_
+
+### 4.2 Make source code changes, build, and unit test
+
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % ... edit source files ...
+
+Now, just build and unit test
+
+    % cd ~/work/build
+    % make
+    % ... unit test using binaries in ~/work/build/bin folder ...
+
+### 4.3 Review your source code changes before commit
+Make sure that you didn't accidentally commit changes to deps/amdovx-modules.
+
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % git status
+    ... review changes and make sure that only files that you intended to change are listed ...
+    % git diff
+    ... review every change to source code files ...
+    % git add list-of-file(s)
+    % git status
+    ... review changes again and make sure that only files that you intended to change are listed ...
+    % git commit -m "describe your changes"
+    % git push
+    ... this will push local commits into your personal repository on github ...
+
+### 4.4 Create a pull request to [GPUOpen-ProfessionalCompute-Libraries/amdovx-core](http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-core)
+ * select _base fork_ as **GPUOpen-ProfessionalCompute-Libraries/amdovx-core**
+ * select _base branch_ as **develop**
+ * select _head fork_ as **USER/amdovx-core**
+ * select _compare branch_ as **your-name-initials/new-branch-name**
+ * type in the title and comment
+ * scroll down and review all code change once more
+ * scroll up and click _Create pull request_ button to submit the pull request
+ * select a reviewer
+ * once the pull request is accepted and merged, checkout develop branch and pull the latest changes
+```
+    % cd ~/work/amdovx-modules/deps/amdovx-core
+    % git checkout develop
+    % git pull
+```
+ * now you need to make sure `amdovx-modules` point to this change in `amdovx-core` latest commit, by following instructions in **Step 3.3** and **Step 3.4** after verifying that all tests pass with `amdovx-modules` and `amdovx-core` repos.
 
 See [GitHub help](https://help.github.com/articles/about-pull-requests/) for more details.
 

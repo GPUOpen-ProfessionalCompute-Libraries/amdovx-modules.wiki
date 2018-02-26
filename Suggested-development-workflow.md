@@ -22,6 +22,18 @@ See [GitHub help](https://help.github.com/articles/fork-a-repo/) for more detail
     % git checkout -b master --track amd/master
     % git checkout -b develop --track amd/develop
     % git pull
+    % cd deps
+    % rm -rf amdovx-core
+    % git clone --recursive http://github.com/USER/amdovx-core.git
+    % cd amdovx-core
+    % git branch -m master-personal
+    % git remote add amd http://github.com/GPUOpen-ProfessionalCompute-Libraries/amdovx-core.git
+    % git fetch --all
+    % git checkout -b master --track amd/master
+    % git checkout -b develop --track amd/develop
+    % git pull
+    % cd ../..
+    % git submodule init
     % git submodule update
 
 ### 2.3 Make sure you can build
